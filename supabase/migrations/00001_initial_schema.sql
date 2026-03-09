@@ -229,7 +229,7 @@ CREATE POLICY "Watch providers are public" ON public.watch_providers FOR SELECT 
 
 -- Groups (public read for members)
 CREATE POLICY "Group members can read groups" ON public.groups FOR SELECT USING (
-  EXISTS (SELECT 1 FROM public.group_members WHERE group_id = id AND user_id = auth.uid())
+  EXISTS (SELECT 1 FROM public.group_members WHERE group_members.group_id = groups.id AND group_members.user_id = auth.uid())
   OR created_by = auth.uid()
 );
 
